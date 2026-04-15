@@ -7,7 +7,7 @@ function App() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await fetch("https://1i5sj4yfsg.execute-api.us-east-2.amazonaws.com/dev/dev");
+        const res = await fetch("https://1i5sj4yfsg.execute-api.us-east-2.amazonaws.com/prod/prod");
 
         if (!res.ok) {
           throw new Error(`Error HTTP: ${res.status}`);
@@ -20,7 +20,7 @@ function App() {
 
       } catch (err) {
         console.error(err);
-        setError("Error al conectar con DEV");
+        setError("Error al conectar con PROD");
       }
     };
 
@@ -29,7 +29,7 @@ function App() {
 
   return (
     <div style={{ padding: "20px", fontFamily: "Arial" }}>
-      <h1>Entorno DEV</h1>
+      <h1>Entorno PROD</h1>
 
       {error ? (
         <p style={{ color: "red" }}>{error}</p>
